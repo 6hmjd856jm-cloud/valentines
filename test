@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priyasha ?? Be My Valentine?</title>
+
+  <style>
+    :root{
+      --bg1:#fff1f7;
+      --bg2:#f3ecff;
+      --card:#ffffffee;
+      --text:#3a2f3f;
+      --pink:#f7a8c7;
+      --lav:#cbb6ff;
+      --shadow:0 20px 50px rgba(0,0,0,.12);
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial;
+      background:
+        radial-gradient(900px 700px at 10% 10%, var(--bg2), transparent 60%),
+        radial-gradient(900px 700px at 90% 90%, #ffd9ea, transparent 60%),
+        linear-gradient(180deg, var(--bg1), #ffffff);
+      padding:18px;
+      overflow:hidden;
+    }
+
+    /* floating pastel hearts */
+    .heart{
+      position:absolute;
+      width:14px;
+      height:14px;
+      background:var(--pink);
+      transform:rotate(45deg);
+      opacity:.18;
+      animation: floatUp linear infinite;
+    }
+    .heart::before,
+    .heart::after{
+      content:"";
+      position:absolute;
+      width:14px;
+      height:14px;
+      background:inherit;
+      border-radius:50%;
+    }
+    .heart::before{ left:-7px; top:0; }
+    .heart::after{ top:-7px; left:0; }
+
+    @keyframes floatUp{
+      from{ transform:translateY(40px) rotate(45deg); }
+      to{ transform:translateY(-120vh) rotate(45deg); }
+    }
+
+    .card{
+      width:100%;
+      max-width:420px;
+      background:var(--card);
+      backdrop-filter: blur(10px);
+      border-radius:26px;
+      box-shadow:var(--shadow);
+      padding:26px 22px 30px;
+      text-align:center;
+      position:relative;
+    }
+
+    .pill{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(247,168,199,.25);
+      font-weight:600;
+      font-size:14px;
+    }
+
+    h1{
+      margin:14px 0 10px;
+      font-size:32px;
+      line-height:1.15;
+    }
+
+    p{
+      margin:0 auto 18px;
+      font-size:16px;
+      line-height:1.5;
+      opacity:.9;
+    }
+
+    .question{
+      font-size:20px;
+      font-weight:700;
+      margin-bottom:14px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      position:relative;
+      min-height:56px;
+    }
+
+    button{
+      border:none;
+      padding:14px 20px;
+      border-radius:14px;
+      font-size:16px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 10px 24px rgba(0,0,0,.12);
+    }
+
+    .yes{
+      background:linear-gradient(135deg, var(--pink), var(--lav));
+      color:#fff;
+    }
+
+    .no{
+      background:#f5f2ff;
+      border:1px solid #d6ccff;
+      color:#4b3f6b;
+      position:relative;
+    }
+
+    .result{
+      display:none;
+      margin-top:18px;
+      padding:16px;
+      border-radius:18px;
+      background:rgba(247,168,199,.2);
+    }
+
+    .result h2{
+      margin:0 0 6px;
+      font-size:22px;
+    }
+
+    .footer{
+      margin-top:18px;
+      font-size:13px;
+      opacity:.65;
+    }
+
+    /* phone optimisation */
+    @media(max-width:420px){
+      h1{ font-size:30px; }
+      button{ width:100%; max-width:180px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<script>
+  // floating hearts
+  for(let i=0;i<16;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.style.left=Math.random()*100+"vw";
+    h.style.bottom="-20px";
+    h.style.animationDuration=(8+Math.random()*10)+"s";
+    h.style.opacity=0.12+Math.random()*0.15;
+    h.style.background=Math.random()>0.5?"#f7a8c7":"#cbb6ff";
+    document.body.appendChild(h);
+  }
+</script>
+
+<main class="card" id="card">
+  <div class="pill">?? Just one question</div>
+
+  <h1>Priyasha ??</h1>
+
+  <p>
+    From quiet moments to silly laughs, every part of being with you feels special.
+    I’d really love to spend Valentine’s Day with you.
+  </p>
+
+  <div class="question">
+    Will you be my Valentine?
+  </div>
+
+  <div class="buttons" id="buttons">
+    <button class="yes" id="yesBtn">Yes ??</button>
+    <button class="no" id="noBtn">No ??</button>
+  </div>
+
+  <div class="result" id="result">
+    <h2>YAY ????</h2>
+    <p>
+      I’m so happy you said yes.
+      <br><br>
+      Happy Valentine’s Day, Priyasha ??  
+      <br>
+      — Saf
+    </p>
+  </div>
+
+  <div class="footer">
+    made with love by Saf ??
+  </div>
+</main>
+
+<script>
+  const yesBtn=document.getElementById("yesBtn");
+  const noBtn=document.getElementById("noBtn");
+  const result=document.getElementById("result");
+  const buttons=document.getElementById("buttons");
+  const card=document.getElementById("card");
+
+  yesBtn.onclick=()=>{
+    result.style.display="block";
+    buttons.style.display="none";
+  };
+
+  function dodge(){
+    const r=card.getBoundingClientRect();
+    noBtn.style.position="absolute";
+    noBtn.style.left=Math.random()*(r.width-120)+"px";
+    noBtn.style.top=220+Math.random()*120+"px";
+  }
+
+  noBtn.onmouseenter=dodge;
+  noBtn.ontouchstart=(e)=>{e.preventDefault(); dodge();};
+</script>
+
+</body>
+</html>
